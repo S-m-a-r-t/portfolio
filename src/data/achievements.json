@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "ach-1",
+      "title": "1st Place — Web3 Track",
+      "issuer": "Hackaccino 4.0",
+      "date": "2026",
+      "description": "Won the Web3 track with an innovative blockchain-powered solution.",
+      "category": "Hackathon",
+      "url": null
+    },
+    {
+      "id": "ach-2",
+      "title": "250+ LeetCode Problems Solved",
+      "issuer": "LeetCode",
+      "date": "Ongoing",
+      "description": "Solved 250+ problems across DSA: graphs, DP, trees, greedy.",
+      "category": "Competitive Programming",
+      "url": null
+    }
+  ]
+}

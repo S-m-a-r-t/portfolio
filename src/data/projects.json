@@ -1,0 +1,102 @@
+{
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "AnalystAI",
+      "summary": "AI data analyst: natural language → safe SQL over DuckDB via a single-agent ReAct tool-calling loop.",
+      "problem": "Unguarded LLM-to-SQL is risky and opaque for non-technical users.",
+      "features": ["Six locked tools + SQL allow-list guard", "NL-to-SQL, summarization, anomaly detection (Gemini)", "Chart rendering + tool-trace panel", "21-test pytest suite + eval harness"],
+      "stack": ["FastAPI", "React", "Gemini API", "DuckDB", "Python"],
+      "category": "AI / ML",
+      "featured": true,
+      "order": 1,
+      "github": null,
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-2",
+      "title": "GeoSence",
+      "summary": "Geopolitical intelligence platform: RAG over the 240GB GDELT 1.0 dataset with Gemini-generated analysis.",
+      "problem": "Raw global event data is too large and unstructured to analyze directly.",
+      "features": ["ETL of ~240GB GDELT into Parquet", "Vector search (all-MiniLM-L6-v2) with dynamic k-NN retrieval", "Query → vector search → relevant events → LLM → structured analysis", "Dockerized, runs locally"],
+      "stack": ["Python", "DuckDB", "ClickHouse Cloud", "Parquet", "Streamlit", "Docker", "Gemini API", "RAG"],
+      "category": "AI / ML",
+      "featured": true,
+      "order": 2,
+      "github": "https://github.com/S-m-a-r-t/Geosence",
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-3",
+      "title": "Promcom",
+      "summary": "Graph-driven college networking platform: Neo4j relationship modeling with Cypher-based compatibility matching.",
+      "problem": "Campus matching apps ignore relationship structure like mutual connections.",
+      "features": ["Graph-based smart matchmaking", "JWT + Microsoft OAuth authentication", "20+ concurrent users", "Connection requests and interest-based profiles", "Cloudinary uploads, deployed on Vercel"],
+      "stack": ["Next.js", "React", "Node.js", "Express", "Neo4j", "Cypher", "JWT", "Microsoft OAuth", "Tailwind CSS", "Vercel"],
+      "category": "Full Stack",
+      "featured": true,
+      "order": 3,
+      "github": "https://github.com/manashkhandelwal/ifTheyDo",
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-4",
+      "title": "Sign Language Interpreter",
+      "summary": "Real-time static hand-sign recognition (A–Z, 0–10) using fine-tuned MobileNetV2, ~90% accuracy.",
+      "problem": "Live gesture-to-text needs accurate, low-latency classification.",
+      "features": ["Real-time translation via OpenCV capture", "Transfer learning on MobileNetV2", "~90% accuracy after preprocessing and tuning"],
+      "stack": ["Python", "TensorFlow", "MobileNetV2", "OpenCV"],
+      "category": "AI / ML",
+      "featured": false,
+      "order": 4,
+      "github": "https://github.com/S-m-a-r-t/handsign_decation_AI",
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-5",
+      "title": "Diabetes Prediction Model",
+      "summary": "End-to-end ML pipeline predicting diabetes risk from clinical parameters, benchmarking KNN, Decision Tree and MLP.",
+      "problem": "Early risk screening needs benchmarked models on clinical data.",
+      "features": ["EDA + correlation analysis", "KNN 72% · Decision Tree 75% · MLP 68% accuracy", "Multi-model comparison"],
+      "stack": ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "KaggleHub"],
+      "category": "AI / ML",
+      "featured": false,
+      "order": 5,
+      "github": "https://github.com/S-m-a-r-t/diabetes-prediction",
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-6",
+      "title": "WanderLust",
+      "summary": "Travel discovery and planning platform with destination search, reviews and itineraries.",
+      "problem": "Trip planning is scattered across maps, reviews and guides.",
+      "features": ["User auth", "Posts and reviews", "Photo uploading", "Third-party map APIs"],
+      "stack": ["Node.js", "Express", "MongoDB", "Map APIs"],
+      "category": "Full Stack",
+      "featured": false,
+      "order": 6,
+      "github": "https://github.com/S-m-a-r-t/wanderlust",
+      "live": null,
+      "image": null
+    },
+    {
+      "id": "proj-7",
+      "title": "HungerX",
+      "summary": "Campus food-ordering platform: browse canteen menus, order from anywhere, track status live; vendor dashboard.",
+      "problem": "Students have no single place to order from all campus outlets.",
+      "features": ["Instant order tracking", "Outlet-level management", "Vendor order dashboard"],
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "category": "Full Stack",
+      "featured": false,
+      "order": 7,
+      "github": "https://github.com/S-m-a-r-t/hungerx",
+      "live": null,
+      "image": null
+    }
+  ]
+}

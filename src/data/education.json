@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "edu-1",
+      "institution": "Bennett University",
+      "degree": "B.Tech",
+      "field": "Computer Science Engineering (AI/ML Specialization)",
+      "startDate": "2023",
+      "endDate": "2027-04",
+      "current": true,
+      "cgpa": "7.47",
+      "coursework": [],
+      "achievements": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "exp-1",
+      "type": "internship",
+      "role": "Backend Developer Intern",
+      "organization": "Flatmate (Kipinn)",
+      "startDate": "2026-06",
+      "endDate": "2026-07",
+      "current": false,
+      "description": "Built and maintained Node.js REST API routes across multiple features. Found and fixed an exposed JWT token vulnerability. Optimized database queries to cut response latency.",
+      "tags": ["Node.js", "REST APIs", "Security", "Database Optimization"]
+    },
+    {
+      "id": "exp-2",
+      "type": "mentorship",
+      "role": "AI/ML Mentorship Program (Remote)",
+      "organization": "Fox Trading × IIT Guwahati",
+      "startDate": "2025-09",
+      "endDate": "2025-11",
+      "current": false,
+      "description": "Trained under IIT Guwahati professors and Fox Trading senior engineers. Built 3 end-to-end ML pipelines: Diabetes Prediction, Human Action Detection, Bike Demand Forecasting.",
+      "tags": ["Scikit-learn", "TensorFlow", "Keras", "MediaPipe"]
+    }
+  ]
+}

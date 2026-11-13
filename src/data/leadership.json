@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "id": "lead-1",
+      "type": "leadership",
+      "role": "Co-Lead",
+      "organization": "Google Developer Group On Campus, Bennett University",
+      "startDate": "2025-01",
+      "endDate": null,
+      "current": true,
+      "description": "Leading a 70+ member team; organized 9+ events engaging 4,000+ students; managing speakers and sponsorships. Driving cloud, AI/ML and open-source initiatives and mentoring student leaders.",
+      "tags": ["Leadership", "Events", "Mentoring", "Cloud", "AI/ML"]
+    },
+    {
+      "id": "lead-2",
+      "type": "leadership",
+      "role": "Management Lead",
+      "organization": "Google Developer Group On Campus, Bennett University",
+      "startDate": "2024",
+      "endDate": "2025",
+      "current": false,
+      "description": "Ran event operations, speaker coordination and PR campaigns. Built the communication framework and onboarding pipeline for new members.",
+      "tags": ["Operations", "PR", "Onboarding"]
+    },
+    {
+      "id": "lead-3",
+      "type": "leadership",
+      "role": "Management Lead",
+      "organization": "Bennett Cloud Computing Club (BC3)",
+      "startDate": "2024",
+      "endDate": "2025",
+      "current": false,
+      "description": "Directed PR and operations for cloud events. Delivered a 3-hour cloud computing workshop for freshers; ran cold-mail campaigns reaching 1,000–4,000 students.",
+      "tags": ["Cloud", "PR", "Workshops"]
+    }
+  ]
+}

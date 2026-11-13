@@ -1,0 +1,28 @@
+services:
+  next:
+    image: node:24-slim
+    working_dir: /app
+    volumes:
+      - next_node_modules:/app/node_modules
+      - next_build:/app/.next
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm run dev -- --hostname 0.0.0.0"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          initial_sync: true
+          ignore:
+            - node_modules/
+            - .next/
+            - .git/
+            - package-lock.json
+        - action: sync+restart
+          path: package-lock.json
+          target: /app/package-lock.json
+
+volumes:
+  next_node_modules:
+  next_build:

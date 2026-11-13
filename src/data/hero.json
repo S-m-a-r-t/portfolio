@@ -1,0 +1,19 @@
+{
+  "intro": "whoami",
+  "headline": "Software Engineer building intelligent, scalable systems.",
+  "subheadline": "I work across backend, frontend, and AI/ML — turning complex problems into clean, reliable products.",
+  "availability": "[ONLINE] Open to meaningful engineering opportunities",
+  "terminal": {
+    "prompt": "akshat@portfolio:~$",
+    "lines": [
+      { "type": "command", "text": "whoami" },
+      { "type": "output", "text": "Software Engineer | AI/ML | Full Stack" },
+      { "type": "command", "text": "ls ./expertise" },
+      { "type": "output", "text": "backend/  full-stack/  ai-ml/  rag-systems/" },
+      { "type": "command", "text": "status" },
+      { "type": "output", "text": "[ONLINE] Open to meaningful engineering opportunities" }
+    ]
+  },
+  "primaryCta": { "label": "Explore Projects", "href": "#projects" },
+  "secondaryCta": { "label": "View Resume", "href": "#resume" }
+}
