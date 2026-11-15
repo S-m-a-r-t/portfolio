@@ -361,3 +361,267 @@ body {
     @apply font-sans;
   }
 }
+/* ── Experience & Leadership timeline ─────────────────────────── */
+.journey-rail {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(59, 130, 246, 0.85),
+    rgba(6, 182, 212, 0.75) 45%,
+    rgba(139, 92, 246, 0.85)
+  );
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+}
+
+.journey-connector {
+  background-image: linear-gradient(to right, var(--accent), transparent);
+  opacity: 0.35;
+}
+
+.journey-node {
+  box-shadow:
+    0 0 0 4px #090d16,
+    0 0 16px -2px var(--accent);
+}
+
+.journey-node-current::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  animation: journey-ping 2.6s ease-out infinite;
+}
+
+@keyframes journey-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.journey-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background:
+    radial-gradient(120% 95% at 100% 0%, var(--accent-soft) 0%, transparent 58%),
+    linear-gradient(180deg, #101726 0%, #0c1322 100%);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.journey-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+.journey-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow:
+    0 22px 45px -24px var(--accent-shadow),
+    0 0 0 1px var(--accent-border);
+}
+
+.journey-card:hover::before {
+  opacity: 1;
+}
+
+.journey-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .journey-node-current::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ── Skills section: signature micro-visuals ──────────────────── */
+.skill-sweep {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 72%,
+    var(--accent, #3b82f6) 84%,
+    transparent 94%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: sweep-spin 5.5s linear infinite;
+  animation-play-state: paused;
+}
+
+.skill-card:hover .skill-sweep {
+  opacity: 0.16;
+  animation-play-state: running;
+}
+
+@keyframes sweep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sig-cycle {
+  opacity: 0;
+  animation: sig-cycle 7.8s ease-in-out infinite;
+}
+
+@keyframes sig-cycle {
+  0%,
+  2% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  6%,
+  28% {
+    opacity: 1;
+    transform: none;
+  }
+
+  33%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.sig-packet {
+  left: 0;
+  animation: sig-packet 3.4s ease-in-out infinite;
+}
+
+@keyframes sig-packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% - 7px);
+    opacity: 0;
+  }
+}
+
+.sig-stage {
+  color: #475569;
+  animation: sig-stage 3.8s ease-in-out infinite;
+}
+
+@keyframes sig-stage {
+  0%,
+  100% {
+    color: #475569;
+  }
+
+  14%,
+  26% {
+    color: var(--stage-color);
+  }
+}
+
+.sig-rag-fill {
+  width: 0;
+  opacity: 0;
+  animation: sig-rag-fill 3.8s ease-in-out infinite;
+}
+
+@keyframes sig-rag-fill {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  80% {
+    width: 100%;
+    opacity: 1;
+  }
+
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+.sig-check {
+  opacity: 0.25;
+  animation: sig-check 2.6s ease-in-out infinite;
+}
+
+@keyframes sig-check {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+
+  12%,
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Additive chip entrance: content stays visible without JS. */
+.skill-chip-in {
+  animation: skill-chip-in 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes skill-chip-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

@@ -25,8 +25,6 @@ const BOOTSTRAP_ICON_MAP: Record<string, string> = {
   hc: "bi-filetype-html",
 
   // Frameworks & Web Development
-  react: "bi-atom",
-  re: "bi-atom",
   nextjs: "bi-triangle-half",
   next: "bi-triangle-half",
   nx: "bi-triangle-half",
@@ -113,6 +111,25 @@ const BOOTSTRAP_ICON_MAP: Record<string, string> = {
 export default function SkillIcon({ name, className = "", fallbackText }: SkillIconProps) {
   const normalized = (name || "").toLowerCase().trim();
 
+  // React has no Bootstrap Icons glyph, so draw it inline.
+  if (normalized === "react" || normalized === "re") {
+    return (
+      <svg
+        viewBox="-11.5 -10.23174 23 20.46348"
+        aria-hidden="true"
+        className={`${className} h-[1em] w-[1em]`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+      >
+        <circle r="2.05" fill="currentColor" stroke="none" />
+        <ellipse rx="11" ry="4.2" />
+        <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+        <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+      </svg>
+    );
+  }
+
   // If icon is an image URL
   if (normalized.startsWith("http://") || normalized.startsWith("https://") || normalized.startsWith("/")) {
     return (
@@ -127,10 +144,10 @@ export default function SkillIcon({ name, className = "", fallbackText }: SkillI
 
   // If already a bootstrap icon class (e.g. "bi-filetype-py" or "bi bi-filetype-py")
   let biClass = "";
-  if (normalized.startsWith("bi-")) {
-    biClass = normalized;
-  } else if (normalized.startsWith("bi bi-")) {
+  if (normalized.startsWith("bi bi-")) {
     biClass = normalized.replace("bi ", "");
+  } else if (normalized.startsWith("bi-")) {
+    biClass = normalized;
   } else if (BOOTSTRAP_ICON_MAP[normalized]) {
     biClass = BOOTSTRAP_ICON_MAP[normalized];
   }

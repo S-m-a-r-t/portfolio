@@ -8,18 +8,26 @@
       "startDate": "2026-06",
       "endDate": "2026-07",
       "current": false,
-      "description": "Built and maintained Node.js REST API routes across multiple features. Found and fixed an exposed JWT token vulnerability. Optimized database queries to cut response latency.",
+      "highlights": [
+        "Built and maintained Node.js REST API routes across multiple product features, shipping server-side changes end to end.",
+        "Found and fixed an exposed JWT token vulnerability in the authentication flow before it reached production.",
+        "Optimized database queries behind the busiest endpoints, cutting API response latency."
+      ],
       "tags": ["Node.js", "REST APIs", "Security", "Database Optimization"]
     },
     {
       "id": "exp-2",
       "type": "mentorship",
-      "role": "AI/ML Mentorship Program (Remote)",
+      "role": "AI/ML Mentorship Program",
       "organization": "Fox Trading × IIT Guwahati",
       "startDate": "2025-09",
       "endDate": "2025-11",
       "current": false,
-      "description": "Trained under IIT Guwahati professors and Fox Trading senior engineers. Built 3 end-to-end ML pipelines: Diabetes Prediction, Human Action Detection, Bike Demand Forecasting.",
+      "highlights": [
+        "Selected for a remote mentorship program trained by IIT Guwahati professors and Fox Trading senior engineers.",
+        "Built 3 end-to-end ML pipelines: diabetes prediction, human action detection, and bike demand forecasting.",
+        "Carried each pipeline from data cleaning and feature engineering through model training and evaluation."
+      ],
       "tags": ["Scikit-learn", "TensorFlow", "Keras", "MediaPipe"]
     }
   ]

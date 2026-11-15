@@ -8,7 +8,11 @@
       "startDate": "2025-01",
       "endDate": null,
       "current": true,
-      "description": "Leading a 70+ member team; organized 9+ events engaging 4,000+ students; managing speakers and sponsorships. Driving cloud, AI/ML and open-source initiatives and mentoring student leaders.",
+      "highlights": [
+        "Lead a 70+ member community across cloud, AI/ML and open-source tracks.",
+        "Organized 9+ events engaging 4,000+ students, owning speaker outreach and sponsorship.",
+        "Mentor student leads and first-time organizers through event planning and execution."
+      ],
       "tags": ["Leadership", "Events", "Mentoring", "Cloud", "AI/ML"]
     },
     {
@@ -19,7 +23,10 @@
       "startDate": "2024",
       "endDate": "2025",
       "current": false,
-      "description": "Ran event operations, speaker coordination and PR campaigns. Built the communication framework and onboarding pipeline for new members.",
+      "highlights": [
+        "Ran event operations, speaker coordination and PR campaigns for the chapter.",
+        "Built the communication framework and onboarding pipeline that new members join through."
+      ],
       "tags": ["Operations", "PR", "Onboarding"]
     },
     {
@@ -30,7 +37,11 @@
       "startDate": "2024",
       "endDate": "2025",
       "current": false,
-      "description": "Directed PR and operations for cloud events. Delivered a 3-hour cloud computing workshop for freshers; ran cold-mail campaigns reaching 1,000–4,000 students.",
+      "highlights": [
+        "Directed PR and operations for the club's cloud computing events.",
+        "Delivered a 3-hour cloud computing workshop for first-year students.",
+        "Ran cold-mail outreach campaigns reaching 1,000–4,000 students per drive."
+      ],
       "tags": ["Cloud", "PR", "Workshops"]
     }
   ]
