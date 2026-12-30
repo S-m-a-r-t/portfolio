@@ -13,7 +13,12 @@
         "Found and fixed an exposed JWT token vulnerability in the authentication flow before it reached production.",
         "Optimized database queries behind the busiest endpoints, cutting API response latency."
       ],
-      "tags": ["Node.js", "REST APIs", "Security", "Database Optimization"]
+      "tags": [
+        "Node.js",
+        "REST APIs",
+        "Security",
+        "Database Optimization"
+      ]
     },
     {
       "id": "exp-2",
@@ -28,7 +33,32 @@
         "Built 3 end-to-end ML pipelines: diabetes prediction, human action detection, and bike demand forecasting.",
         "Carried each pipeline from data cleaning and feature engineering through model training and evaluation."
       ],
-      "tags": ["Scikit-learn", "TensorFlow", "Keras", "MediaPipe"]
+      "tags": [
+        "Scikit-learn",
+        "TensorFlow",
+        "Keras",
+        "MediaPipe"
+      ]
+    },
+    {
+      "id": "exp-3",
+      "type": "internship",
+      "role": "AI/ML internship Program",
+      "organization": "piarcade",
+      "startDate": "2026-12",
+      "endDate": "2026-09",
+      "current": true,
+      "highlights": [
+        "Selected for a remote mentorship program trained by IIT Guwahati professors and Fox Trading senior engineers.",
+        "Built 3 end-to-end ML pipelines: diabetes prediction, human action detection, and bike demand forecasting.",
+        "Carried each pipeline from data cleaning and feature engineering through model training and evaluation."
+      ],
+      "tags": [
+        "Scikit-learn",
+        "TensorFlow",
+        "Keras",
+        "MediaPipe"
+      ]
     }
   ]
 }
