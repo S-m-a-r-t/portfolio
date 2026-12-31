@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import site from "@/data/site.json";
 import about from "@/data/about.json";
 import resume from "@/data/resume.json";
@@ -14,6 +14,13 @@ import Achievements from "@/components/Achievements";
 export default function Home() {
   const [showResume, setShowResume] = useState(false);
   const [copied, setCopied] = useState(false);
+  const resumeDialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (showResume && resumeDialog.current && !resumeDialog.current.open) {
+      resumeDialog.current.showModal();
+    }
+  }, [showResume]);
 
   const copyEmail = async () => {
     await navigator.clipboard.writeText(site.email);
@@ -22,7 +29,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#090d16] text-[#f8fafc]">
+    <div className="min-h-screen relative overflow-x-clip bg-[#090d16] text-[#f8fafc]">
       <div className="absolute inset-0 grid-bg opacity-70 pointer-events-none" />
       <div className="ambient-glow-1" />
       <div className="ambient-glow-2" />
@@ -36,7 +43,7 @@ export default function Home() {
             <span className="text-[#f59e0b]">.dev</span>
           </a>
           <div className="hidden md:flex items-center gap-7 text-sm font-medium text-[#94a3b8]">
-            {site.navigation.map((n: any) => (
+            {site.navigation.map((n) => (
               <a key={n.href} href={n.href} className="hover:text-[#38bdf8] transition-colors relative py-1">
                 {n.label}
               </a>
@@ -89,17 +96,23 @@ export default function Home() {
         </div>
 
         {showResume && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-[#101726] rounded-xl w-full max-w-4xl h-[85vh] flex flex-col border border-[#3b82f6]/40 shadow-2xl overflow-hidden">
+          <dialog
+            ref={resumeDialog}
+            onClose={() => setShowResume(false)}
+            aria-labelledby="resume-dialog-title"
+            data-lenis-prevent
+            className="fixed inset-0 m-auto h-[85dvh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-xl border border-[#3b82f6]/40 bg-[#101726] text-white shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-md"
+          >
+            <div className="flex h-full flex-col">
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1e293b] bg-[#0c1220]">
-                <span className="font-mono text-sm text-[#fbbf24] font-medium">{resume.title}</span>
-                <button onClick={() => setShowResume(false)} className="text-xs font-mono uppercase bg-[#1e293b] text-[#94a3b8] hover:text-white hover:bg-red-500/20 px-3 py-1 rounded transition-colors">
+                <span id="resume-dialog-title" className="font-mono text-sm text-[#fbbf24] font-medium">{resume.title}</span>
+                <button onClick={() => resumeDialog.current?.close()} className="text-xs font-mono uppercase bg-[#1e293b] text-[#94a3b8] hover:text-white hover:bg-red-500/20 px-3 py-1 rounded transition-colors">
                   Close ✕
                 </button>
               </div>
               <iframe src={resume.path} className="flex-1 w-full bg-white" title="Resume" />
             </div>
-          </div>
+          </dialog>
         )}
       </section>
 
@@ -127,6 +140,9 @@ export default function Home() {
             </a>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-[#1e293b] px-4 py-2.5 text-sm font-mono text-[#94a3b8] hover:text-[#60a5fa] hover:border-[#60a5fa] transition-all">
               LinkedIn ↗
+            </a>
+            <a href={site.leetcode} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-[#1e293b] px-4 py-2.5 text-sm font-mono text-[#94a3b8] hover:border-[#fbbf24] hover:text-[#fbbf24] transition-all">
+              LeetCode ↗
             </a>
           </div>
         </div>

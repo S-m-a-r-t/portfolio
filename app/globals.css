@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -73,7 +74,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+html:has(dialog[data-lenis-prevent][open]) {
+  overflow: hidden;
 }
 
 body {
@@ -362,7 +367,20 @@ body {
   }
 }
 /* ── Experience & Leadership timeline ─────────────────────────── */
+.journey-section {
+  width: min(calc(100% - 2rem), 72rem);
+}
+
+.journey-list {
+  display: grid;
+  gap: 2.5rem;
+}
+
 .journey-rail {
+  background: #263653;
+}
+
+.journey-rail-fill {
   background-image: linear-gradient(
     to bottom,
     rgba(59, 130, 246, 0.85),
@@ -370,6 +388,7 @@ body {
     rgba(139, 92, 246, 0.85)
   );
   box-shadow: 0 0 14px rgba(6, 182, 212, 0.35);
+  transform-origin: top;
 }
 
 .journey-connector {
@@ -378,31 +397,16 @@ body {
 }
 
 .journey-node {
-  box-shadow:
-    0 0 0 4px #090d16,
-    0 0 16px -2px var(--accent);
+  box-shadow: 0 0 0 4px #090d16;
 }
 
-.journey-node-current::after {
-  content: "";
+.journey-node-glow {
   position: absolute;
-  inset: -3px;
+  inset: 1px;
   border-radius: 9999px;
-  border: 2px solid var(--accent);
-  animation: journey-ping 2.6s ease-out infinite;
-}
-
-@keyframes journey-ping {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.65;
-  }
-
-  70%,
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
+  background: var(--accent);
+  box-shadow: 0 0 14px 3px var(--accent);
+  opacity: 0.35;
 }
 
 .journey-card {
@@ -412,10 +416,6 @@ body {
   background:
     radial-gradient(120% 95% at 100% 0%, var(--accent-soft) 0%, transparent 58%),
     linear-gradient(180deg, #101726 0%, #0c1322 100%);
-  transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
 }
 
 .journey-card::before {
@@ -428,44 +428,37 @@ body {
   border-radius: 9999px;
   background: linear-gradient(to bottom, var(--accent), transparent);
   opacity: 0.5;
-  transition: opacity 0.35s ease;
 }
 
-.journey-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-border);
-  box-shadow:
-    0 22px 45px -24px var(--accent-shadow),
-    0 0 0 1px var(--accent-border);
+.journey-stage[data-stack] .journey-heading {
+  margin-bottom: 2.5rem;
 }
 
-.journey-card:hover::before {
-  opacity: 1;
+.journey-stage[data-stack] .journey-item {
+  grid-area: 1 / 1;
 }
 
-.journey-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+.journey-stage[data-stack] .journey-card {
+  height: 100%;
+  box-shadow: 0 20px 48px -24px #02060e;
 }
 
-.journey-reveal-in {
-  opacity: 1;
-  transform: none;
+.journey-stage[data-stack] .journey-rail {
+  top: 1.25rem;
+  bottom: 1.25rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .journey-reveal {
-    opacity: 1;
-    transform: none;
-  }
+.journey-stage[data-stack] .journey-rail-fill {
+  transform: scaleY(0);
+}
 
-  .journey-node-current::after {
-    animation: none;
-    opacity: 0;
-  }
+.journey-stage[data-stack] .journey-node {
+  top: calc(1.25rem + (100% - 2.5rem) * var(--node-progress));
+  transform: translateY(-50%);
+}
+
+.journey-stage[data-stack] .journey-connector {
+  top: calc(1.25rem + (100% - 2.5rem) * var(--node-progress));
 }
 
 /* ── Skills section: signature micro-visuals ──────────────────── */

@@ -1,0 +1,120 @@
+.marquee {
+  --pill-gap: .5rem;
+  display: grid;
+  min-inline-size: 0;
+  gap: .625rem;
+}
+
+.marquee:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 4px;
+  border-radius: .375rem;
+}
+
+.strip {
+  --edge-fade: clamp(.75rem, 5%, 3.5rem);
+  --band: linear-gradient(95deg, #2764ff 0%, #00d9ff 52%, #315dff 100%);
+  container-type: inline-size;
+  overflow: clip;
+  padding-block: .375rem;
+  border-radius: .625rem;
+  background: var(--band);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+}
+
+.strip + .strip {
+  --band: linear-gradient(95deg, #6847ff 0%, #2375ff 48%, #13c8ff 100%);
+}
+
+.track {
+  display: flex;
+  inline-size: max-content;
+  animation: travel 48s linear infinite;
+}
+
+.strip + .strip .track {
+  animation-direction: reverse;
+  animation-duration: 54s;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  min-inline-size: 100cqi;
+  justify-content: space-around;
+  gap: var(--pill-gap);
+  padding-inline: calc(var(--pill-gap) / 2);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  border: 1px solid #29405d;
+  border-radius: 999px;
+  padding: .3125rem .625rem;
+  background: #0b172b;
+  color: #d2e3fa;
+  font: 550 .6875rem/1.25 var(--font-geist-mono), monospace;
+  white-space: nowrap;
+}
+
+.pill svg {
+  flex: none;
+  color: #78adf0;
+}
+
+.marquee:focus-within .track,
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.pill:hover {
+  border-color: #91d7ff;
+  background: #193b63;
+  color: #f0f7ff;
+}
+
+.pill:hover svg {
+  color: #b6d9ff;
+}
+
+@keyframes travel {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    overflow: visible;
+    mask-image: none;
+    padding-inline: .625rem;
+  }
+
+  .track {
+    display: block;
+    inline-size: auto;
+    animation: none;
+  }
+
+  .group {
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    justify-content: start;
+    padding-inline: 0;
+  }
+
+  .group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .pill {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

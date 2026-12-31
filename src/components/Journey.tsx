@@ -1,10 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Briefcase, GraduationCap, Users, type LucideIcon } from "lucide-react";
 import experience from "@/data/experience.json";
 import leadership from "@/data/leadership.json";
-import { useInView } from "@/components/useInView";
+import { useJourneyScroll } from "@/components/useJourneyScroll";
 
 type JourneyEntry = {
   id: string;
@@ -82,52 +82,40 @@ const toMonthIndex = (value: string | null) => {
   return Number(year) * 12 + (month ? Number(month) - 1 : 0);
 };
 
-const accentVars = (accent: string, soft: string) =>
-  ({
-    "--accent": accent,
-    "--accent-soft": soft,
-    "--accent-border": `${accent}59`,
-    "--accent-shadow": `${accent}40`,
-  }) as CSSProperties;
-
 function JourneyItem({
   entry,
-  index,
+  progress,
 }: {
   entry: JourneyEntry;
-  index: number;
+  progress: number;
 }) {
   const meta = metaFor(entry.type);
   const Icon = meta.icon;
   const highlights = entry.highlights ?? [];
-  const { ref, inView } = useInView<HTMLLIElement>();
 
   return (
     <li
-      ref={ref}
-      className={`relative group journey-reveal ${inView ? "journey-reveal-in" : ""}`}
+      className="journey-item relative"
       style={{
-        ...accentVars(meta.accent, meta.soft),
-        transitionDelay: `${index * 90}ms`,
-      }}
+        "--accent": meta.accent,
+        "--accent-soft": meta.soft,
+        "--node-progress": progress,
+      } as CSSProperties}
     >
       <span
         aria-hidden="true"
-        className={`journey-node absolute -left-[31px] md:-left-[39px] top-5 h-4 w-4 rounded-full bg-[#090d16] border-2 transition-transform duration-300 group-hover:scale-125 ${
-          entry.current ? "journey-node-current" : ""
-        }`}
-        style={{
-          borderColor: meta.accent,
-          ...(entry.current ? { backgroundColor: meta.accent } : {}),
-        }}
-      />
+        className="journey-node absolute -left-[31px] md:-left-[39px] top-5 h-4 w-4 rounded-full bg-[#090d16] border-2"
+        style={{ borderColor: meta.accent }}
+      >
+        <span className="journey-node-glow" />
+      </span>
 
       <span
         aria-hidden="true"
         className="journey-connector absolute top-[27px] -left-[30px] h-px w-[30px] md:-left-[38px] md:w-[38px]"
       />
 
-      <div className="journey-card card-glow rounded-xl p-6 md:p-7">
+      <div className="journey-card rounded-xl p-6 md:p-7">
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#94a3b8] mb-2">
             <span className="text-[#38bdf8] font-semibold tracking-tight">
@@ -142,7 +130,7 @@ function JourneyItem({
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22c55e]/40 bg-[#22c55e]/10 px-2.5 py-0.5 text-[#4ade80] shadow-[0_0_18px_-6px_rgba(74,222,128,0.6)]">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-[#4ade80] animate-pulse-slow"
+                    className="h-1.5 w-1.5 rounded-full bg-[#4ade80]"
                   />
                   Current
                 </span>
@@ -161,7 +149,7 @@ function JourneyItem({
             </span>
           </div>
 
-          <h3 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-[#93c5fd]">
+          <h3 className="text-xl font-bold text-white">
             {entry.role}
           </h3>
           <p className="text-[#f59e0b] font-medium text-sm mt-0.5">
@@ -173,6 +161,7 @@ function JourneyItem({
               {highlights.map((highlight) => (
                 <li
                   key={highlight}
+                  data-journey-detail
                   className="flex gap-2.5 text-sm text-[#cbd5e1] leading-relaxed"
                 >
                   <span
@@ -189,7 +178,7 @@ function JourneyItem({
             </ul>
           ) : (
             entry.description && (
-              <p className="mt-3 text-sm text-[#cbd5e1] leading-relaxed">
+              <p data-journey-detail className="mt-3 text-sm text-[#cbd5e1] leading-relaxed">
                 {entry.description}
               </p>
             )
@@ -200,7 +189,8 @@ function JourneyItem({
               {entry.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded border border-[#1e293b] bg-[#182238]/80 px-2 py-0.5 font-mono text-xs text-[#94a3b8] transition-colors duration-200 hover:border-[#334155] hover:text-[#cbd5e1]"
+                  data-journey-detail
+                  className="rounded border border-[#1e293b] bg-[#182238]/80 px-2 py-0.5 font-mono text-xs text-[#94a3b8]"
                 >
                   {tag}
                 </span>
@@ -214,6 +204,8 @@ function JourneyItem({
 }
 
 export default function Journey() {
+  const section = useRef<HTMLElement>(null);
+  useJourneyScroll(section);
   const journey = (
     [...experience.entries, ...leadership.entries] as JourneyEntry[]
   ).sort((a, b) => {
@@ -224,37 +216,38 @@ export default function Journey() {
   });
 
   return (
-    <section id="journey" className="relative z-10 mx-auto w-[80%] px-4 py-20">
-      <div className="mb-12">
-        <div className="text-xs font-mono font-semibold text-[#8b5cf6] uppercase tracking-wider mb-1.5">
-          // 03. Experience &amp; Leadership
+    <section ref={section} id="journey" aria-labelledby="journey-title" className="journey-section relative z-10 mx-auto py-20">
+      <div className="journey-stage">
+        <header className="journey-heading mb-12">
+          <div className="text-xs font-mono font-semibold text-[#8b5cf6] uppercase tracking-wider mb-1.5">
+            {"// 03. Experience & Leadership"}
+          </div>
+          <h2 id="journey-title" className="text-3xl font-bold tracking-tight text-white">
+            Professional Journey
+          </h2>
+          <p className="text-[#94a3b8] text-sm mt-1">
+            Timeline of work, leadership roles, and technical impact.
+          </p>
+          <span
+            aria-hidden="true"
+            className="mt-4 block h-px w-28 bg-gradient-to-r from-[#8b5cf6] via-[#06b6d4] to-transparent"
+          />
+        </header>
+
+        <div className="journey-body relative">
+          <span aria-hidden="true" className="journey-rail absolute left-0 top-2 bottom-2 w-[2px] rounded-full">
+            <span className="journey-rail-fill absolute inset-0 rounded-full" />
+          </span>
+          <ol className="journey-list relative pl-6 md:pl-8" aria-label="Experience and leadership timeline">
+            {journey.map((entry, index) => (
+              <JourneyItem
+                key={entry.id}
+                entry={entry}
+                progress={index / Math.max(journey.length - 1, 1)}
+              />
+            ))}
+          </ol>
         </div>
-        <h2 className="text-3xl font-bold tracking-tight text-white">
-          Professional Journey
-        </h2>
-        <p className="text-[#94a3b8] text-sm mt-1">
-          Timeline of work, leadership roles, and technical impact.
-        </p>
-        <span
-          aria-hidden="true"
-          className="mt-4 block h-px w-28 bg-gradient-to-r from-[#8b5cf6] via-[#06b6d4] to-transparent"
-        />
-      </div>
-
-      <div className="relative">
-        <span
-          aria-hidden="true"
-          className="journey-rail absolute left-0 top-2 bottom-2 w-[2px] rounded-full"
-        />
-
-        <ol
-          className="relative space-y-10 pl-6 md:pl-8"
-          aria-label="Experience and leadership timeline"
-        >
-          {journey.map((entry, index) => (
-            <JourneyItem key={entry.id} entry={entry} index={index} />
-          ))}
-        </ol>
       </div>
     </section>
   );
