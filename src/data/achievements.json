@@ -17,6 +17,15 @@
       "description": "Solved 250+ problems across DSA: graphs, DP, trees, greedy.",
       "category": "Competitive Programming",
       "url": null
+    },
+    {
+      "id": "ach-3",
+      "title": "Top 50 — Smart India Hackathon (College Round)",
+      "issuer": "Smart India Hackathon, Bennett University",
+      "date": "2023",
+      "description": "Team placed around the top 50 in Bennett University's SIH round.",
+      "category": "Hackathon",
+      "url": null
     }
   ]
 }

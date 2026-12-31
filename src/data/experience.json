@@ -43,21 +43,22 @@
     {
       "id": "exp-3",
       "type": "internship",
-      "role": "AI/ML internship Program",
+      "role": "AI/ML internship",
       "organization": "piarcade",
       "startDate": "2026-12",
       "endDate": "",
       "current": true,
       "highlights": [
-        "Selected for a remote mentorship program trained by IIT Guwahati professors and Fox Trading senior engineers.",
-        "Built 3 end-to-end ML pipelines: diabetes prediction, human action detection, and bike demand forecasting.",
-        "Carried each pipeline from data cleaning and feature engineering through model training and evaluation."
+        "Own DevOps and deployment for the company website, managing releases from build to production.",
+        "Run the website's AI agent, implementing multiple guardrails to keep responses safe, on-topic and reliable.",
+        "Built a quiz platform designed to handle thousands of concurrent users."
       ],
       "tags": [
-        "Scikit-learn",
-        "TensorFlow",
-        "Keras",
-        "MediaPipe"
+        "DevOps",
+        "Deployment",
+        "AI Agents",
+        "Guardrails",
+        "Scalability"
       ]
     }
   ]
